@@ -1,0 +1,36 @@
+{
+  "summary": "Full backend + frontend smoke testing for FitTrack MVP. Backend: 11/11 pytest cases pass against the public Expo URL (health, register/login/me, duplicate+invalid auth, Google session 401, profile save+get with verified BMI/BMR/TDEE/calorie_targets, metrics preview, workout auth-gating, full workout/generate→save→active flow using Claude Sonnet 4.5 via Emergent LLM). Frontend (mobile viewport 390x844): login screen branding + all testIDs render; signup flow creates user and lands on dashboard (empty-stats CTA shown for fresh user, hero target + BMI/BMR/TDEE/Goal cards shown after profile save); Stats tab calculates and persists metrics (BMI 24.7, BMR 1790/1780, TDEE 2774/2759 verified end-to-end); Workouts tab generates a real Claude plan (e.g. '4-Day Beginner Maintenance Program') with editable sets/reps/rest and SAVE PLAN works; Profile shows name/email and logout button.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "login.tsx", "issue": "Login/Signup tab pills do not have testIDs (signup-tab/login-tab). Currently we have to click by visible text 'SIGN UP'. Not blocking but inconsistent with rest of app which uses data-testid throughout.", "testID": "signup-tab, login-tab", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Logout", "issue": "After tapping logout-btn on Profile screen, URL stays at /profile for a moment and the Profile UI is still visible in screenshot (LOG OUT button present). The token does get cleared, but the redirect to /login is not snappy/forced — consider router.replace('/login') immediately after clearing the token so user is unambiguously returned to auth screen.", "affected_testIDs": ["logout-btn"]}
+    ],
+    "design_issues": [
+      {"screen": "Stats / Calculator", "issues": ["Weight input shows a 'cm' suffix overlay extending into the field on narrow viewports (visible in screenshot — looks like the cm/kg unit label is positioned over the input)."]}
+    ],
+    "react_native_issues": [
+      {"component": "Touchable wrappers (likely Pressable)", "issue": "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents'. Non-blocking, but should be migrated."}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_fittrack.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add testIDs `login-tab` and `signup-tab` to the segmented tabs in /app/frontend/app/login.tsx for testability.",
+    "On logout, call router.replace('/login') (or equivalent) immediately so the Profile screen is replaced with the Login screen.",
+    "Fix the unit suffix (cm/kg) positioning in the Calculator weight/height inputs so it doesn't overlap typed values.",
+    "Replace any remaining `pointerEvents` prop usages with `style={{ pointerEvents: ... }}` to silence the RN deprecation warning."
+  ],
+  "critical_code_review_comments": [
+    "server.py: in get_current_user, `jwt.decode` catches PyJWTError but also any other parsing error should be handled; minor — current behaviour is acceptable.",
+    "server.py: /workout/generate silently falls back to a deterministic plan on AI failure (returns 200). This is a UX-friendly choice but the response gives no indication it was a fallback — consider including a flag like `source: 'ai' | 'fallback'` so the frontend can warn the user."
+  ],
+  "updated_files": ["/app/backend/tests/test_fittrack.py (new)", "/app/test_reports/iteration_1.json (new)"],
+  "success_rate": {"backend": "100%", "frontend": "~95%"},
+  "seed_data_creation": "Several QA users were registered via /api/auth/register with emails matching `qa+<hex>@fittrack.app` during tests; one workout plan was generated + saved per signup. test@fittrack.app / Test1234! continues to exist per /app/memory/test_credentials.md.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite is at /app/backend/tests/test_fittrack.py; runs ~20s end-to-end and exercises Claude AI. Re-run with `pytest backend/tests/test_fittrack.py -v`. EXPO_PUBLIC_BACKEND_URL is at https://body-goals-ai-6.preview.emergentagent.com.",
+  "rca_of_issue": "Logout UX: most likely the logout handler only clears local state/secure-store without an explicit router.replace('/login'); the /_layout.tsx auth guard then needs a re-render cycle to redirect — making the transition feel laggy."
+}
