@@ -86,7 +86,7 @@ export default function Login() {
         <View style={styles.card} testID="auth-card">
           <View style={styles.tabs}>
             <TouchableOpacity
-              testID="tab-login"
+              testID="login-tab"
               style={[styles.tab, mode === "login" && styles.tabActive]}
               onPress={() => setMode("login")}
             >
@@ -95,7 +95,7 @@ export default function Login() {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              testID="tab-register"
+              testID="signup-tab"
               style={[styles.tab, mode === "register" && styles.tabActive]}
               onPress={() => setMode("register")}
             >
