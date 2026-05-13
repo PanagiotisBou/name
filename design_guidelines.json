@@ -1,0 +1,97 @@
+{
+  "project_name": "FitTrack",
+  "theme": "DARK",
+  "archetype": "2 (Performance Pro)",
+  "emotional_tone": "High-energy, tactical, elite athleticism, motivating, clear and precise.",
+  "core_principles": [
+    "Design specifically for a mobile web app experience (mobile-first, 480px max-width wrapper on desktop).",
+    "Bottom tab navigation is standard.",
+    "Data must be highly legible during a workout (high contrast, neon accents).",
+    "Use 8pt grid system strictly for spatial rhythm."
+  ],
+  "colors": {
+    "background_primary": "#0A0A0A",
+    "background_secondary": "#141414",
+    "surface": "#1A1A1A",
+    "border": "#2A2A2A",
+    "primary_kinetic": "#FF3B30",
+    "primary_kinetic_hover": "#FF6B63",
+    "secondary_kinetic": "#007AFF",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A3A3A3",
+    "text_tertiary": "#666666",
+    "success": "#32D74B",
+    "warning": "#FFD60A"
+  },
+  "typography": {
+    "heading_font": "Barlow Condensed",
+    "body_font": "DM Sans",
+    "rules": {
+      "headings": "Uppercase, font-black, tracking-tight. (Apply Barlow Condensed)",
+      "body": "Clean, geometric, tracking-normal, highly legible at small sizes. (Apply DM Sans)",
+      "numbers": "Tabular numerals for timers and reps (font-variant-numeric: tabular-nums)."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl",
+      "h2": "text-2xl sm:text-3xl",
+      "h3": "text-xl",
+      "h4": "text-lg",
+      "body": "text-base",
+      "small": "text-sm",
+      "label": "text-xs tracking-[0.2em] uppercase"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "Mobile-first, dense and tactical. The Control Room grid for dashboards.",
+    "container": "w-full max-w-md mx-auto bg-[#0A0A0A] min-h-screen relative shadow-2xl overflow-x-hidden pb-20",
+    "spacing_scale": "p-2, p-4, p-6, p-8. Use p-4 for card padding.",
+    "border_radius": "rounded-xl for cards, rounded-full for pills/buttons. Keep it crisp.",
+    "bottom_nav": "Fixed at bottom, bottom-0 left-0 right-0 max-w-md mx-auto h-20 backdrop-blur-xl bg-black/80 flex justify-around items-center border-t border-[#2A2A2A] z-50 pb-safe"
+  },
+  "components": {
+    "cards": "bg-[#141414] border border-[#2A2A2A] rounded-xl p-4. No soft shadows. 1px solid stroke.",
+    "buttons": {
+      "primary": "bg-[#FF3B30] text-white font-bold uppercase tracking-wide rounded-full py-4 px-8 hover:bg-[#FF6B63] transition-colors",
+      "secondary": "bg-transparent border border-[#FF3B30] text-[#FF3B30] rounded-full py-4 px-8 hover:bg-[#FF3B30]/10",
+      "ghost": "text-[#A3A3A3] hover:text-white transition-colors"
+    },
+    "inputs": "bg-[#141414] border border-[#2A2A2A] rounded-lg px-4 py-3 text-white focus:border-[#FF3B30] focus:ring-1 focus:ring-[#FF3B30] transition-colors outline-none",
+    "progress_rings": "SVG based, background ring #2A2A2A, foreground ring #007AFF or #FF3B30. Drop shadow for neon glow effect.",
+    "workout_list": "Vertical stacked cards. Active set has a left border of 4px solid #FF3B30 and background glow.",
+    "tab_item": "flex flex-col items-center gap-1 text-[#A3A3A3] hover:text-white transition-colors data-[active=true]:text-[#FF3B30]"
+  },
+  "motion_and_interactions": {
+    "buttons": "Active state scales down slightly (active:scale-95).",
+    "page_transitions": "Smooth opacity and slight Y-translate.",
+    "timers": "Pulsing opacity on active timer texts."
+  },
+  "assets": {
+    "icons": "lucide-react (use mobile standard variants like Home, Dumbbell, Calculator, User).",
+    "images": [
+      {
+        "category": "onboarding_bg",
+        "url": "https://images.pexels.com/photos/886696/pexels-photo-886696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dark atmospheric track at night. Use with bg-black/70 overlay for onboarding screens."
+      },
+      {
+        "category": "workout_texture",
+        "url": "https://images.unsplash.com/photo-1620188540300-c156a625c6fc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxkYXJrJTIwZ3ltJTIwd2VpZ2h0cyUyMHRleHR1cmV8ZW58MHx8fHwxNzc4NjMwNDg4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark metal dumbbells. Use as low opacity (10-20%) texture background for workout cards or headers."
+      }
+    ]
+  },
+  "testing": {
+    "requirements": "All interactive elements MUST have data-testid attributes (e.g., data-testid='calculate-bmi-button')."
+  },
+  "instructions_to_main_agent": [
+    "Build the application as a responsive mobile-first React web app that mimics a mobile native app.",
+    "Wrap the main application router in a mobile container constraint: `<div className=\"w-full max-w-md mx-auto bg-[#0A0A0A] min-h-screen relative shadow-2xl overflow-x-hidden pb-20\">`",
+    "Implement a persistent Bottom Tab Navigation locked to the bottom of the max-w-md container.",
+    "Use Lucide-React icons for tab navigation and workout list elements.",
+    "Add `@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap');` to index.css.",
+    "Extend Tailwind theme in tailwind.config.js to include font families 'Barlow Condensed' (for headings) and 'DM Sans' (for body), and the custom colors defined in the guidelines.",
+    "Ensure all forms use controlled components.",
+    "DO NOT use placeholder image URLs like via.placeholder.com. Use the provided asset URLs from this JSON.",
+    "Since this simulates a mobile app, do not include a desktop header nav. Rely exclusively on the bottom tab bar and in-page back buttons."
+  ]
+}
